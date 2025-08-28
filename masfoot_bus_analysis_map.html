@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_7001d98669acf77249d16261b0354b0c {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/leaflet.markercluster.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.Default.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet-search@2.9.7/dist/leaflet-search.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet-search@2.9.7/dist/leaflet-search.min.css"/>
+</head>
+<body>
+    
+    
+    <div style="position: fixed; top: 10px; left: 10px; z-index: 9999;
+                background: rgba(255,255,255,0.95); padding: 12px 16px; border-radius: 12px;
+                box-shadow: 0 4px 14px rgba(0,0,0,0.18); font-family: Arial, sans-serif;
+                font-size: 14px; line-height: 1.5;">
+      <b style="color: darkblue;">Masfoot City Bus Stations Distribution</b><br>
+      <b style="color: darkred;">Total Area Covered by bus stops (No Overlap) :</b> 4.78 km²<br>
+      <b style="color: purple;">Total Area covered by bus stops with Overlap:</b> 13.33 km² <br>
+      <b style="color: green;">Business Planning and Development Section</b><br>
+      <b style="color: green;">Created by : Abdehameed</b><br>
+    </div>
+    
+    
+            <div class="folium-map" id="map_7001d98669acf77249d16261b0354b0c" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_7001d98669acf77249d16261b0354b0c = L.map(
+                "map_7001d98669acf77249d16261b0354b0c",
+                {
+                    center: [24.816730470588237, 56.09211082352941],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 12,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_4780637cf683af5a3f93e42350418810 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_4780637cf683af5a3f93e42350418810.addTo(map_7001d98669acf77249d16261b0354b0c);
+        
+    
+            var feature_group_7396930b4355cbf72f72f8442d5f46a6 = L.featureGroup(
+                {
+}
+            );
+        
+    
+        function geo_json_81190fea9e40994c1337149aa9f2133b_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "#5e2ca5", "fillColor": "#8e44ad", "fillOpacity": 0.28, "weight": 1.2};
+            }
+        }
+        function geo_json_81190fea9e40994c1337149aa9f2133b_highlighter(feature) {
+            switch(feature.id) {
+                default:
+                    return {"weight": 2.0};
+            }
+        }
+
+        function geo_json_81190fea9e40994c1337149aa9f2133b_onEachFeature(feature, layer) {
+
+            layer.on({
+                mouseout: function(e) {
+                    if(typeof e.target.setStyle === "function"){
+                            geo_json_81190fea9e40994c1337149aa9f2133b.resetStyle(e.target);
+                    }
+                },
+                mouseover: function(e) {
+                    if(typeof e.target.setStyle === "function"){
+                        const highlightStyle = geo_json_81190fea9e40994c1337149aa9f2133b_highlighter(e.target.feature)
+                        e.target.setStyle(highlightStyle);
+                    }
+                },
+            });
+        };
+        var geo_json_81190fea9e40994c1337149aa9f2133b = L.geoJson(null, {
+                onEachFeature: geo_json_81190fea9e40994c1337149aa9f2133b_onEachFeature,
+            
+                style: geo_json_81190fea9e40994c1337149aa9f2133b_styler,
+            ...{
+}
+        });
+
+        function geo_json_81190fea9e40994c1337149aa9f2133b_add (data) {
+            geo_json_81190fea9e40994c1337149aa9f2133b
+                .addData(data);
+        }
+            geo_json_81190fea9e40994c1337149aa9f2133b_add({"bbox": [56.06635594868725, 24.80565788767081, 56.11264175166592, 24.826739060803245], "features": [{"bbox": [56.06635594868725, 24.80565788767081, 56.11264175166592, 24.826739060803245], "geometry": {"coordinates": [[[56.091687196489374, 24.814644145544698], [56.09168566521847, 24.814645667095878], [56.09162906130424, 24.81461423236704], [56.09119158713959, 24.814422121107594], [56.09073558968544, 24.814270070599868], [56.090265460069844, 24.814159545015887], [56.08978572546257, 24.81409160865506], [56.089301005492665, 24.814066915699055], [56.08881596777725, 24.814085703914863], [56.088335282989085, 24.81414779236649], [56.087863579894844, 24.814252583157316], [56.08740540079641, 24.814399067186212], [56.08696515780358, 24.8145858338623], [56.08654709035859, 24.81481108468465], [56.08615522442101, 24.815072650556562], [56.085793333705446, 24.815368012667737], [56.08560849969334, 24.815551655984944], [56.08535119175283, 24.81566081048948], [56.08493311787054, 24.81588605658026], [56.08454124523065, 24.81614761799106], [56.08447943066048, 24.816198067301613], [56.08410184046492, 24.816072143940932], [56.08363171070826, 24.81596159750211], [56.083151973547004, 24.815893639781113], [56.0826672486348, 24.815868925165184], [56.08218220363635, 24.81588769162979], [56.08170150929448, 24.815949758448294], [56.081229794467774, 24.81605452793228], [56.08077160157101, 24.81620099118572], [56.0803313428467, 24.81638773781773], [56.08023857638415, 24.81643771335687], [56.08002635036264, 24.816527733402634], [56.07960826440387, 24.81675296421883], [56.07921637827648, 24.817014511244032], [56.07885446588931, 24.817309855849448], [56.078526012584106, 24.81763615392919], [56.07823418157254, 24.81799026328197], [56.07798178347169, 24.818368773863494], [56.07790824344644, 24.818508238867125], [56.07760030400084, 24.818296838985706], [56.077185582756, 24.818066477409545], [56.07674812038929, 24.817874324276293], [56.07629212959919, 24.81772222993896], [56.07594547974379, 24.81764070040855], [56.07588630445655, 24.817486472678965], [56.0756817090403, 24.81708464346666], [56.07543494634311, 24.816703051784724], [56.075148393083325, 24.816345372377885], [56.07482480909431, 24.81601504968235], [56.07446731073919, 24.815715264662135], [56.07407934089583, 24.815448904183285], [56.073664635801045, 24.8152185332205], [56.073227189073435, 24.815026370163547], [56.072771213260985, 24.814874265461015], [56.072301099283656, 24.814763683806575], [56.07182137416077, 24.81469569003933], [56.07133665743017, 24.814670938893464], [56.07085161667784, 24.81468966869604], [56.07037092260572, 24.81475169907326], [56.06989920406975, 24.81485643268745], [56.069441003520325, 24.815002860987846], [56.069000733273526, 24.815189573919973], [56.06858263303372, 24.81541477350028], [56.0681907290759, 24.81567629112538], [56.06782879548041, 24.815971608449544], [56.06750031779298, 24.816297881629573], [56.067208459459785, 24.81665196870398], [56.06695603136076, 24.817030459843068], [56.06674546473451, 24.817429710178867], [56.06657878775574, 24.817845874899234], [56.066457605991204, 24.818274946268254], [56.06638308692278, 24.818712792216942], [56.06635594868725, 24.81915519613253], [56.06637645314193, 24.819597897463602], [56.06644440332351, 24.820036632749954], [56.06655914532556, 24.82046717668223], [56.0667195745771, 24.820885382795826], [56.06692414646264, 24.821287223407108], [56.06717089118207, 24.8216688284072], [56.067457432707904, 24.822026522539584], [56.06778101165772, 24.82235686080214], [56.06813851186204, 24.82265666163263], [56.06852649037193, 24.822923037557416], [56.06894121061753, 24.823153423008236], [56.06937867839802, 24.82334559903854], [56.069834680356315, 24.823497714701194], [56.06991984220296, 24.823517747111964], [56.07007550349972, 24.823923483065975], [56.07028009102208, 24.824325319387185], [56.070526851912845, 24.824706919172648], [56.07081340998875, 24.825064607215975], [56.07113700570794, 24.825394938573663], [56.071494522739364, 24.825694731749902], [56.07188251797195, 24.825961099344774], [56.07229725467468, 24.826191475870207], [56.07273473848812, 24.82638364246562], [56.073190755900704, 24.826535748274743], [56.07366091483877, 24.826646328277636], [56.07414068697915, 24.826714317405617], [56.07462545137612, 24.826739060803245], [56.075110538982, 24.826720320138087], [56.075591277631936, 24.826658275897532], [56.07606303705882, 24.826553525650443], [56.07652127350423, 24.82640707829034], [56.076961573494806, 24.82622034431571], [56.0773796963621, 24.82599512224111], [56.07777161509549, 24.82573358127015], [56.07813355513447, 24.825438240397542], [56.078462030726214, 24.825111944141607], [56.07858068617032, 24.824967975707224], [56.07862702904982, 24.824921939959548], [56.07891887589952, 24.824567830601897], [56.07917128442583, 24.824189319029415], [56.079244826634145, 24.824049853565285], [56.07955278287495, 24.82426125039184], [56.079967528957766, 24.824491605937567], [56.08040501950909, 24.824683750300093], [56.080861040952314, 24.82483583283739], [56.08133120117488, 24.824946388753737], [56.081810971841215, 24.825014353212563], [56.08229573201976, 24.825039071596155], [56.082780812703476, 24.825020305813123], [56.08326154179425, 24.82495823659291], [56.083733289117134, 24.824853461745064], [56.084191511030376, 24.824706990400177], [56.084631794200746, 24.8245202332878], [56.08472456512742, 24.824470255198992], [56.08493680171712, 24.82438022887122], [56.085354904637214, 24.824154983842288], [56.08574680141743, 24.82389342125066], [56.08580861941935, 24.823842971562435], [56.0861862347778, 24.82396889121066], [56.08665639706003, 24.824079430434644], [56.08713616789887, 24.824147377799537], [56.08762092636109, 24.824172078852364], [56.088106003456204, 24.824153295668726], [56.08858672712067, 24.82409120914576], [56.08905846723186, 24.823986417259736], [56.08951668021757, 24.823839929305432], [56.08995695283063, 24.82365315617242], [56.090375044666544, 24.823427896752516], [56.09076692901386, 24.82316632060912], [56.09112883164354, 24.822870947075693], [56.09131366898389, 24.822687297189994], [56.091570986779544, 24.822578132792323], [56.09198907217473, 24.822352868640476], [56.09238094981645, 24.822091288036052], [56.09266550757476, 24.821859033455052], [56.09278398178375, 24.821924822785853], [56.0932214845197, 24.822116930018048], [56.093677513667885, 24.822268973693465], [56.09414767704136, 24.822379489390855], [56.094627446274124, 24.822447412661198], [56.09511220044837, 24.822472089283696], [56.09559727061495, 24.82245328156938], [56.09607798477711, 24.822391170651766], [56.09654971290382, 24.822286354742207], [56.09700791153841, 24.82213984336693], [56.0974481675721, 24.821953047641195], [56.0978662407602, 24.821727766674474], [56.09825810457104, 24.821466170237706], [56.09861998497357, 24.82117077785984], [56.0989483967898, 24.820844434555227], [56.099240177261784, 24.820490283415946], [56.09949251650956, 24.820111735333395], [56.099702984587054, 24.819712436140943], [56.09986955487541, 24.819296231494576], [56.09988112659848, 24.81925521818575], [56.10018796814457, 24.819004741773316], [56.100516370065144, 24.818678394653624], [56.100647426708925, 24.818519317022428], [56.10088045239192, 24.8185102729286], [56.101361149211016, 24.818448144487565], [56.10183285841066, 24.81834331130701], [56.10229103671661, 24.818196783079575], [56.10273127121601, 24.81800997108286], [56.10314932187173, 24.817784674583066], [56.10354116236928, 24.81752306350075], [56.10390301890229, 24.817227657505896], [56.10409474593716, 24.817037117062288], [56.10427393042555, 24.81699729110957], [56.10473210110832, 24.81685075515612], [56.105172327364315, 24.816663935702557], [56.10559036923588, 24.816438632086907], [56.10598220049317, 24.81617701429827], [56.10634404741887, 24.815881602071205], [56.10667242515762, 24.81555524061119], [56.10673872021178, 24.815474761459384], [56.10719216371492, 24.815329727032477], [56.10763238107366, 24.81514290004473], [56.108050413530705, 24.81491758923858], [56.108442234946956, 24.81465596467237], [56.10847830807611, 24.814626513178816], [56.10862838524414, 24.814607107857523], [56.1091000744473, 24.814502251119247], [56.109558230675724, 24.814355699914355], [56.10999844122937, 24.81416886574182], [56.110416466301935, 24.81394354808146], [56.110808279825505, 24.813681917057675], [56.11117010825367, 24.81338649253247], [56.11149846690934, 24.813060119829746], [56.11179019354679, 24.812705942324634], [56.11204247880479, 24.812327371162255], [56.112252893257406, 24.811928052398095], [56.1124194108023, 24.811511831876427], [56.11254042816154, 24.811082718185567], [56.112614780307474, 24.81064484404699], [56.11264175166592, 24.810202426510227], [56.11262108298912, 24.809759726337234], [56.1125529738332, 24.80932100696744], [56.11243808061692, 24.808890493458666], [56.11227751028114, 24.80847233179945], [56.11207280961083, 24.808070548984418], [56.11182595032319, 24.80768901423717], [56.1115393100659, 24.80733140175387], [56.111215649509205, 24.80700115532607], [56.110858085752696, 24.806701455183315], [56.11047006230321, 24.80643518737439], [56.11005531591301, 24.806204915981795], [56.109617840597686, 24.806012858436798], [56.109161849180005, 24.805860864172338], [56.10869173272978, 24.805750396819125], [56.10821201828995, 24.805682520116115], [56.10772732529541, 24.80565788767081], [56.107242321103676, 24.805676736667802], [56.106761676064906, 24.805738885586102], [56.10629001856333, 24.805843735947064], [56.10583189046214, 24.805990278076152], [56.10539170338046, 24.806177100823163], [56.104973696222594, 24.80640240514736], [56.104581894368, 24.80666402143685], [56.10454582271822, 24.806693472060516], [56.1043957546255, 24.80671287355561], [56.103924091671686, 24.806817716283252], [56.10346595741437, 24.806964250968203], [56.10302576353191, 24.80715106653193], [56.102607748994025, 24.80737636400285], [56.102215939251195, 24.80763797383506], [56.10185410747729, 24.807933376794953], [56.10155100792649, 24.808234613896612], [56.101411165157536, 24.808265695508705], [56.100953022825344, 24.80841222223518], [56.10051282023816, 24.80859903011689], [56.10009479644945, 24.808824320256218], [56.099702976998714, 24.809085923177857], [56.099341135153246, 24.809381319714753], [56.09914725575627, 24.809573998496365], [56.09882924177243, 24.809644674142334], [56.09837109154796, 24.80979119270409], [56.09793088040676, 24.809977992705225], [56.09751284748461, 24.810203275324003], [56.097121018408906, 24.810464871157528], [56.09675916653954, 24.810760261107006], [56.09643077663592, 24.81108660062983], [56.096375673023935, 24.811153485924926], [56.09636970137626, 24.81115371754224], [56.09588903088338, 24.811215830726276], [56.09541734451159, 24.811320645880542], [56.09495918440188, 24.811467153669405], [56.09451896248137, 24.811653943273257], [56.094100917989536, 24.811879215970432], [56.09370907666511, 24.8121408024536], [56.09334721198585, 24.812436183714002], [56.093018808834444, 24.81276251529273], [56.092727029939866, 24.813116654665805], [56.09269665270982, 24.81316222307415], [56.092618027721684, 24.81325765165941], [56.09236568257426, 24.813636188284732], [56.09215520226075, 24.814035477093537], [56.09202045302938, 24.814372128352574], [56.091687196489374, 24.814644145544698]]], "type": "Polygon"}, "id": "0", "properties": {}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_81190fea9e40994c1337149aa9f2133b.addTo(feature_group_7396930b4355cbf72f72f8442d5f46a6);
+        
+    
+            feature_group_7396930b4355cbf72f72f8442d5f46a6.addTo(map_7001d98669acf77249d16261b0354b0c);
+        
+    
+            var feature_group_e0a69ad2875ac1cef1b686acec9e1c80 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_a6c8af2a2938ee2d5d1314c081cd86c8 = L.circleMarker(
+                [24.810173, 56.107695],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_e0a69ad2875ac1cef1b686acec9e1c80);
+        
+    
+        var popup_9ad2775f5671af4800a4288e2422144a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_113a9b9425ae90f8eb6a174bb9803486 = $(`<div id="html_113a9b9425ae90f8eb6a174bb9803486" style="width: 100.0%; height: 100.0%;"><b>Masfoot National Bank Of Umm Al Quwain 1</b><br>Area: 0.784 km²<br>Unique: 0.259 km²<br>Counted-once: 0.454 km²<br>  └ Share from overlaps (counted once): 0.194 km²<br>Overlap Inside this stop: 0.525 km² (67.0%)<br>Neighbors: 5</div>`)[0];
+                popup_9ad2775f5671af4800a4288e2422144a.setContent(html_113a9b9425ae90f8eb6a174bb9803486);
+            
+        
+
+        circle_marker_a6c8af2a2938ee2d5d1314c081cd86c8.bindPopup(popup_9ad2775f5671af4800a4288e2422144a)
+        ;
+
+        
+    
+    
+            var circle_marker_3c160ae707c718ce7a8a8f2fbeeaa253 = L.circleMarker(
+                [24.811147, 56.105329],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_e0a69ad2875ac1cef1b686acec9e1c80);
+        
+    
+        var popup_2d3d49a66c33bc9d763cf6494f5784c2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_47d27b12add27e73f92dbaab4e1aa451 = $(`<div id="html_47d27b12add27e73f92dbaab4e1aa451" style="width: 100.0%; height: 100.0%;"><b>Masfoot National Bank Of Umm Al Quwain 2</b><br>Area: 0.784 km²<br>Unique: 0.024 km²<br>Counted-once: 0.274 km²<br>  └ Share from overlaps (counted once): 0.250 km²<br>Overlap Inside this stop: 0.760 km² (97.0%)<br>Neighbors: 6</div>`)[0];
+                popup_2d3d49a66c33bc9d763cf6494f5784c2.setContent(html_47d27b12add27e73f92dbaab4e1aa451);
+            
+        
+
+        circle_marker_3c160ae707c718ce7a8a8f2fbeeaa253.bindPopup(popup_2d3d49a66c33bc9d763cf6494f5784c2)
+        ;
+
+        
+    
+    
+            var circle_marker_fb881c90594bd44133d128b6010093f1 = L.circleMarker(
+                [24.812595, 56.102816],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_e0a69ad2875ac1cef1b686acec9e1c80);
+        
+    
+        var popup_194fc81e6066d3e1b7e1e2d05e3a623f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5a150bb20132d9cafadc01eab40c587d = $(`<div id="html_5a150bb20132d9cafadc01eab40c587d" style="width: 100.0%; height: 100.0%;"><b>Masfoot FEWA Office 2</b><br>Area: 0.784 km²<br>Unique: 0.003 km²<br>Counted-once: 0.184 km²<br>  └ Share from overlaps (counted once): 0.182 km²<br>Overlap Inside this stop: 0.782 km² (99.7%)<br>Neighbors: 9</div>`)[0];
+                popup_194fc81e6066d3e1b7e1e2d05e3a623f.setContent(html_5a150bb20132d9cafadc01eab40c587d);
+            
+        
+
+        circle_marker_fb881c90594bd44133d128b6010093f1.bindPopup(popup_194fc81e6066d3e1b7e1e2d05e3a623f)
+        ;
+
+        
+    
+    
+            var circle_marker_e234ef485a0670f12d24d6cd43b61df6 = L.circleMarker(
+                [24.812668, 56.102869],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_e0a69ad2875ac1cef1b686acec9e1c80);
+        
+    
+        var popup_a26714deab31e598d480fddb75669113 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7a3f7b8bd53ddd30e9ab758c924d4425 = $(`<div id="html_7a3f7b8bd53ddd30e9ab758c924d4425" style="width: 100.0%; height: 100.0%;"><b>Masfoot FEWA Office 1</b><br>Area: 0.784 km²<br>Unique: 0.003 km²<br>Counted-once: 0.184 km²<br>  └ Share from overlaps (counted once): 0.182 km²<br>Overlap Inside this stop: 0.781 km² (99.6%)<br>Neighbors: 9</div>`)[0];
+                popup_a26714deab31e598d480fddb75669113.setContent(html_7a3f7b8bd53ddd30e9ab758c924d4425);
+            
+        
+
+        circle_marker_e234ef485a0670f12d24d6cd43b61df6.bindPopup(popup_a26714deab31e598d480fddb75669113)
+        ;
+
+        
+    
+    
+            var circle_marker_1abe7f940691f490b9e7c1588fa22d6a = L.circleMarker(
+                [24.813974, 56.100234],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_e0a69ad2875ac1cef1b686acec9e1c80);
+        
+    
+        var popup_3c3d106a7522427de99eb764eaa5832b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_fe0d019d10888275d5a8dd28bdce26d3 = $(`<div id="html_fe0d019d10888275d5a8dd28bdce26d3" style="width: 100.0%; height: 100.0%;"><b>Masfoot Emirates Post 2</b><br>Area: 0.784 km²<br>Unique: 0.004 km²<br>Counted-once: 0.172 km²<br>  └ Share from overlaps (counted once): 0.168 km²<br>Overlap Inside this stop: 0.780 km² (99.4%)<br>Neighbors: 9</div>`)[0];
+                popup_3c3d106a7522427de99eb764eaa5832b.setContent(html_fe0d019d10888275d5a8dd28bdce26d3);
+            
+        
+
+        circle_marker_1abe7f940691f490b9e7c1588fa22d6a.bindPopup(popup_3c3d106a7522427de99eb764eaa5832b)
+        ;
+
+        
+    
+    
+            var circle_marker_0f644a78c287db6afdbf798efbedef0e = L.circleMarker(
+                [24.814014, 56.100428],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_e0a69ad2875ac1cef1b686acec9e1c80);
+        
+    
+        var popup_261157f004f111281e2668c42f0a08fd = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_131e660e85848167f2c5031f56f4a8a1 = $(`<div id="html_131e660e85848167f2c5031f56f4a8a1" style="width: 100.0%; height: 100.0%;"><b>Masfoot Emirates Post 1</b><br>Area: 0.784 km²<br>Unique: 0.005 km²<br>Counted-once: 0.172 km²<br>  └ Share from overlaps (counted once): 0.168 km²<br>Overlap Inside this stop: 0.780 km² (99.4%)<br>Neighbors: 9</div>`)[0];
+                popup_261157f004f111281e2668c42f0a08fd.setContent(html_131e660e85848167f2c5031f56f4a8a1);
+            
+        
+
+        circle_marker_0f644a78c287db6afdbf798efbedef0e.bindPopup(popup_261157f004f111281e2668c42f0a08fd)
+        ;
+
+        
+    
+    
+            var circle_marker_bd7715120d8e75df4d9e3916a94a7377 = L.circleMarker(
+                [24.81565, 56.096822],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_e0a69ad2875ac1cef1b686acec9e1c80);
+        
+    
+        var popup_3509ef11f5a3718b8c4c93c0fd3c5f55 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4b0b0178871f39763ea6589491d48dc8 = $(`<div id="html_4b0b0178871f39763ea6589491d48dc8" style="width: 100.0%; height: 100.0%;"><b>Masfoot Commercial Area 2</b><br>Area: 0.784 km²<br>Unique: 0.003 km²<br>Counted-once: 0.184 km²<br>  └ Share from overlaps (counted once): 0.181 km²<br>Overlap Inside this stop: 0.781 km² (99.6%)<br>Neighbors: 9</div>`)[0];
+                popup_3509ef11f5a3718b8c4c93c0fd3c5f55.setContent(html_4b0b0178871f39763ea6589491d48dc8);
+            
+        
+
+        circle_marker_bd7715120d8e75df4d9e3916a94a7377.bindPopup(popup_3509ef11f5a3718b8c4c93c0fd3c5f55)
+        ;
+
+        
+    
+    
+            var circle_marker_cf9a1bcccae6eb84d0f74eae2bc95aca = L.circleMarker(
+                [24.815791, 56.096713],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_e0a69ad2875ac1cef1b686acec9e1c80);
+        
+    
+        var popup_6eeb0ec62b60de39be8a3e08feb6bba1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_48419d4eb88011a5ad386e974e2c4d1e = $(`<div id="html_48419d4eb88011a5ad386e974e2c4d1e" style="width: 100.0%; height: 100.0%;"><b>Masfoot Commercial Area 1</b><br>Area: 0.784 km²<br>Unique: 0.001 km²<br>Counted-once: 0.184 km²<br>  └ Share from overlaps (counted once): 0.183 km²<br>Overlap Inside this stop: 0.783 km² (99.9%)<br>Neighbors: 8</div>`)[0];
+                popup_6eeb0ec62b60de39be8a3e08feb6bba1.setContent(html_48419d4eb88011a5ad386e974e2c4d1e);
+            
+        
+
+        circle_marker_cf9a1bcccae6eb84d0f74eae2bc95aca.bindPopup(popup_6eeb0ec62b60de39be8a3e08feb6bba1)
+        ;
+
+        
+    
+    
+            var circle_marker_9d1a747e20fedbf9001ed049034b1220 = L.circleMarker(
+                [24.817858, 56.095162],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_e0a69ad2875ac1cef1b686acec9e1c80);
+        
+    
+        var popup_beca3b53fb31603cf2fc81eb327121bb = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_31d7f7a82b82706ff709a4c59eaee4af = $(`<div id="html_31d7f7a82b82706ff709a4c59eaee4af" style="width: 100.0%; height: 100.0%;"><b>Masfoot Police Station 2</b><br>Area: 0.784 km²<br>Unique: 0.000 km²<br>Counted-once: 0.216 km²<br>  └ Share from overlaps (counted once): 0.216 km²<br>Overlap Inside this stop: 0.784 km² (100.0%)<br>Neighbors: 9</div>`)[0];
+                popup_beca3b53fb31603cf2fc81eb327121bb.setContent(html_31d7f7a82b82706ff709a4c59eaee4af);
+            
+        
+
+        circle_marker_9d1a747e20fedbf9001ed049034b1220.bindPopup(popup_beca3b53fb31603cf2fc81eb327121bb)
+        ;
+
+        
+    
+    
+            var circle_marker_6f5942724d98acded27e7b9f5f930f89 = L.circleMarker(
+                [24.817957, 56.095145],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_e0a69ad2875ac1cef1b686acec9e1c80);
+        
+    
+        var popup_7e81fb3712432035c07eaa32869df086 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6eeebadf78b282d34864e7be9cdb9683 = $(`<div id="html_6eeebadf78b282d34864e7be9cdb9683" style="width: 100.0%; height: 100.0%;"><b>Masfoot Police Station 1</b><br>Area: 0.784 km²<br>Unique: 0.007 km²<br>Counted-once: 0.222 km²<br>  └ Share from overlaps (counted once): 0.215 km²<br>Overlap Inside this stop: 0.777 km² (99.0%)<br>Neighbors: 9</div>`)[0];
+                popup_7e81fb3712432035c07eaa32869df086.setContent(html_6eeebadf78b282d34864e7be9cdb9683);
+            
+        
+
+        circle_marker_6f5942724d98acded27e7b9f5f930f89.bindPopup(popup_7e81fb3712432035c07eaa32869df086)
+        ;
+
+        
+    
+    
+            var circle_marker_bf37390171c0484f7c3f1ced7ce543d1 = L.circleMarker(
+                [24.818582, 56.089268],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_e0a69ad2875ac1cef1b686acec9e1c80);
+        
+    
+        var popup_a30a2d860646ef20b3230ed82870cd55 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_582c8c57802fc75b4b8b92bfcc9deaa4 = $(`<div id="html_582c8c57802fc75b4b8b92bfcc9deaa4" style="width: 100.0%; height: 100.0%;"><b>Masfoot Warqa Public Park 2</b><br>Area: 0.784 km²<br>Unique: 0.068 km²<br>Counted-once: 0.337 km²<br>  └ Share from overlaps (counted once): 0.269 km²<br>Overlap Inside this stop: 0.716 km² (91.3%)<br>Neighbors: 7</div>`)[0];
+                popup_a30a2d860646ef20b3230ed82870cd55.setContent(html_582c8c57802fc75b4b8b92bfcc9deaa4);
+            
+        
+
+        circle_marker_bf37390171c0484f7c3f1ced7ce543d1.bindPopup(popup_a30a2d860646ef20b3230ed82870cd55)
+        ;
+
+        
+    
+    
+            var circle_marker_e718fd9af26ae4b39984d91c711c5142 = L.circleMarker(
+                [24.819186, 56.071303],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_e0a69ad2875ac1cef1b686acec9e1c80);
+        
+    
+        var popup_67322b6a26cc20e9e836852303b6e7d7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_74c4b7f72610ab3c3b0d26b785f340ea = $(`<div id="html_74c4b7f72610ab3c3b0d26b785f340ea" style="width: 100.0%; height: 100.0%;"><b>Masfoot Residential Building Terminus</b><br>Area: 0.784 km²<br>Unique: 0.450 km²<br>Counted-once: 0.564 km²<br>  └ Share from overlaps (counted once): 0.114 km²<br>Overlap Inside this stop: 0.334 km² (42.5%)<br>Neighbors: 2</div>`)[0];
+                popup_67322b6a26cc20e9e836852303b6e7d7.setContent(html_74c4b7f72610ab3c3b0d26b785f340ea);
+            
+        
+
+        circle_marker_e718fd9af26ae4b39984d91c711c5142.bindPopup(popup_67322b6a26cc20e9e836852303b6e7d7)
+        ;
+
+        
+    
+    
+            var circle_marker_e3162a55732babc04af13a45d5a88a82 = L.circleMarker(
+                [24.819657, 56.087654],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_e0a69ad2875ac1cef1b686acec9e1c80);
+        
+    
+        var popup_d08f96da7ef441057cc812601efaa021 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2ad3fb080b4357bb256c8f72f3d3dd43 = $(`<div id="html_2ad3fb080b4357bb256c8f72f3d3dd43" style="width: 100.0%; height: 100.0%;"><b>Masfoot Warqa Public Park 1</b><br>Area: 0.784 km²<br>Unique: 0.053 km²<br>Counted-once: 0.337 km²<br>  └ Share from overlaps (counted once): 0.284 km²<br>Overlap Inside this stop: 0.731 km² (93.2%)<br>Neighbors: 5</div>`)[0];
+                popup_d08f96da7ef441057cc812601efaa021.setContent(html_2ad3fb080b4357bb256c8f72f3d3dd43);
+            
+        
+
+        circle_marker_e3162a55732babc04af13a45d5a88a82.bindPopup(popup_d08f96da7ef441057cc812601efaa021)
+        ;
+
+        
+    
+    
+            var circle_marker_c7c1cfb7c647a878120622735871b9a5 = L.circleMarker(
+                [24.820384, 56.082634],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_e0a69ad2875ac1cef1b686acec9e1c80);
+        
+    
+        var popup_bd73a7ac006675250b672025f5211fcf = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d547d69d55e3b052916bf8c2d3ab3578 = $(`<div id="html_d547d69d55e3b052916bf8c2d3ab3578" style="width: 100.0%; height: 100.0%;"><b>Masfoot Al Yaqoot Kindergarten 2</b><br>Area: 0.784 km²<br>Unique: 0.007 km²<br>Counted-once: 0.319 km²<br>  └ Share from overlaps (counted once): 0.312 km²<br>Overlap Inside this stop: 0.778 km² (99.2%)<br>Neighbors: 5</div>`)[0];
+                popup_bd73a7ac006675250b672025f5211fcf.setContent(html_d547d69d55e3b052916bf8c2d3ab3578);
+            
+        
+
+        circle_marker_c7c1cfb7c647a878120622735871b9a5.bindPopup(popup_bd73a7ac006675250b672025f5211fcf)
+        ;
+
+        
+    
+    
+            var circle_marker_8eddf4982f06f19b238673e8cc7f7149 = L.circleMarker(
+                [24.820524, 56.082329],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_e0a69ad2875ac1cef1b686acec9e1c80);
+        
+    
+        var popup_ca993224c63d4f0e4e2ec01ac8c7584b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b0f464641b7e648e1fbbb7958de8d759 = $(`<div id="html_b0f464641b7e648e1fbbb7958de8d759" style="width: 100.0%; height: 100.0%;"><b>Masfoot Al Yaqoot Kindergarten 1</b><br>Area: 0.784 km²<br>Unique: 0.014 km²<br>Counted-once: 0.323 km²<br>  └ Share from overlaps (counted once): 0.309 km²<br>Overlap Inside this stop: 0.770 km² (98.2%)<br>Neighbors: 5</div>`)[0];
+                popup_ca993224c63d4f0e4e2ec01ac8c7584b.setContent(html_b0f464641b7e648e1fbbb7958de8d759);
+            
+        
+
+        circle_marker_8eddf4982f06f19b238673e8cc7f7149.bindPopup(popup_ca993224c63d4f0e4e2ec01ac8c7584b)
+        ;
+
+        
+    
+    
+            var circle_marker_4ba5ff00b274b269fd74753e59b0b568 = L.circleMarker(
+                [24.822034, 56.074824],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_e0a69ad2875ac1cef1b686acec9e1c80);
+        
+    
+        var popup_2c511b3d180411098ca2aedbdd28b94e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_44d4de67657510a5c4b376a31d079f61 = $(`<div id="html_44d4de67657510a5c4b376a31d079f61" style="width: 100.0%; height: 100.0%;"><b>Masfoot Sheikh Khalifa Hospital 2</b><br>Area: 0.784 km²<br>Unique: 0.006 km²<br>Counted-once: 0.321 km²<br>  └ Share from overlaps (counted once): 0.315 km²<br>Overlap Inside this stop: 0.778 km² (99.2%)<br>Neighbors: 4</div>`)[0];
+                popup_2c511b3d180411098ca2aedbdd28b94e.setContent(html_44d4de67657510a5c4b376a31d079f61);
+            
+        
+
+        circle_marker_4ba5ff00b274b269fd74753e59b0b568.bindPopup(popup_2c511b3d180411098ca2aedbdd28b94e)
+        ;
+
+        
+    
+    
+            var circle_marker_a5ad0bada883a936d8b0e44ae8cbcae8 = L.circleMarker(
+                [24.822224, 56.074659],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_e0a69ad2875ac1cef1b686acec9e1c80);
+        
+    
+        var popup_e19b4c97aded8018bdcd62044af2b9d2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3bd0eeb0b61c0212b326861e5abc4ca2 = $(`<div id="html_3bd0eeb0b61c0212b326861e5abc4ca2" style="width: 100.0%; height: 100.0%;"><b>Masfoot Sheikh Khalifa Hospital 1</b><br>Area: 0.784 km²<br>Unique: 0.021 km²<br>Counted-once: 0.330 km²<br>  └ Share from overlaps (counted once): 0.309 km²<br>Overlap Inside this stop: 0.763 km² (97.3%)<br>Neighbors: 4</div>`)[0];
+                popup_e19b4c97aded8018bdcd62044af2b9d2.setContent(html_3bd0eeb0b61c0212b326861e5abc4ca2);
+            
+        
+
+        circle_marker_a5ad0bada883a936d8b0e44ae8cbcae8.bindPopup(popup_e19b4c97aded8018bdcd62044af2b9d2)
+        ;
+
+        
+    
+    
+            feature_group_e0a69ad2875ac1cef1b686acec9e1c80.addTo(map_7001d98669acf77249d16261b0354b0c);
+        
+    
+            var feature_group_489fec2727f427d5fd089975423b205b = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_48cc99debf33d8879a3f1dd57889fa2a = L.circle(
+                [24.810173, 56.107695],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.6, "radius": 500, "stroke": true, "weight": 3}
+            ).addTo(feature_group_489fec2727f427d5fd089975423b205b);
+        
+    
+            var circle_6f37ba413cf675f91170e9fc4cf135b9 = L.circle(
+                [24.811147, 56.105329],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.6, "radius": 500, "stroke": true, "weight": 3}
+            ).addTo(feature_group_489fec2727f427d5fd089975423b205b);
+        
+    
+            var circle_12889517a49365251adfa04f6dad0d49 = L.circle(
+                [24.812595, 56.102816],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.6, "radius": 500, "stroke": true, "weight": 3}
+            ).addTo(feature_group_489fec2727f427d5fd089975423b205b);
+        
+    
+            var circle_22b3b2851395969819539b53fd78d370 = L.circle(
+                [24.812668, 56.102869],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.6, "radius": 500, "stroke": true, "weight": 3}
+            ).addTo(feature_group_489fec2727f427d5fd089975423b205b);
+        
+    
+            var circle_1741ea50a90c50a0c8d25fdda09cf655 = L.circle(
+                [24.813974, 56.100234],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.6, "radius": 500, "stroke": true, "weight": 3}
+            ).addTo(feature_group_489fec2727f427d5fd089975423b205b);
+        
+    
+            var circle_bc92fb672b6bab5050382802842d3200 = L.circle(
+                [24.814014, 56.100428],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.6, "radius": 500, "stroke": true, "weight": 3}
+            ).addTo(feature_group_489fec2727f427d5fd089975423b205b);
+        
+    
+            var circle_dcb9eec8c014477cd410c083a7f190ad = L.circle(
+                [24.81565, 56.096822],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.6, "radius": 500, "stroke": true, "weight": 3}
+            ).addTo(feature_group_489fec2727f427d5fd089975423b205b);
+        
+    
+            var circle_cba62ab39e5143cb7b42604ce6ac18b5 = L.circle(
+                [24.815791, 56.096713],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.6, "radius": 500, "stroke": true, "weight": 3}
+            ).addTo(feature_group_489fec2727f427d5fd089975423b205b);
+        
+    
+            var circle_ebf0781d5965b7b8775ae6d2e657dc88 = L.circle(
+                [24.817858, 56.095162],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.6, "radius": 500, "stroke": true, "weight": 3}
+            ).addTo(feature_group_489fec2727f427d5fd089975423b205b);
+        
+    
+            var circle_85d0c7b97b3409b33797ae94852ef17e = L.circle(
+                [24.817957, 56.095145],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.6, "radius": 500, "stroke": true, "weight": 3}
+            ).addTo(feature_group_489fec2727f427d5fd089975423b205b);
+        
+    
+            var circle_58a5e584455f2dad5df6773e66c1d8fe = L.circle(
+                [24.818582, 56.089268],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.6, "radius": 500, "stroke": true, "weight": 3}
+            ).addTo(feature_group_489fec2727f427d5fd089975423b205b);
+        
+    
+            var circle_38ffff74bddc287aeb554321eeda74ff = L.circle(
+                [24.819186, 56.071303],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.6, "radius": 500, "stroke": true, "weight": 3}
+            ).addTo(feature_group_489fec2727f427d5fd089975423b205b);
+        
+    
+            var circle_05b3242bc7174d5bff7542d046bf5529 = L.circle(
+                [24.819657, 56.087654],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.6, "radius": 500, "stroke": true, "weight": 3}
+            ).addTo(feature_group_489fec2727f427d5fd089975423b205b);
+        
+    
+            var circle_f918ee986eca7aeb5a85d9a51c226ff8 = L.circle(
+                [24.820384, 56.082634],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.6, "radius": 500, "stroke": true, "weight": 3}
+            ).addTo(feature_group_489fec2727f427d5fd089975423b205b);
+        
+    
+            var circle_7a5c2a4b5337895979fb84d3caf8ce28 = L.circle(
+                [24.820524, 56.082329],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.6, "radius": 500, "stroke": true, "weight": 3}
+            ).addTo(feature_group_489fec2727f427d5fd089975423b205b);
+        
+    
+            var circle_a07bb790229ef34e68b04306f082a8b7 = L.circle(
+                [24.822034, 56.074824],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.6, "radius": 500, "stroke": true, "weight": 3}
+            ).addTo(feature_group_489fec2727f427d5fd089975423b205b);
+        
+    
+            var circle_84801ca6cd72a63ea6c4b932b46cb9ea = L.circle(
+                [24.822224, 56.074659],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.6, "radius": 500, "stroke": true, "weight": 3}
+            ).addTo(feature_group_489fec2727f427d5fd089975423b205b);
+        
+    
+            var feature_group_57957f175d43e814761f1742e6d59baa = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_cluster_1c33f50a8958e758d9b08e3b9125bccd = L.markerClusterGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_254e4ec254ff1fd7cffa8198d2be8149 = L.circleMarker(
+                [24.810173, 56.107695],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#333", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_1c33f50a8958e758d9b08e3b9125bccd);
+        
+    
+        var popup_0a52b7395f530515a4567e5c668b7aff = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e17d537c57784de5b73ba2a4fffe9478 = $(`<div id="html_e17d537c57784de5b73ba2a4fffe9478" style="width: 100.0%; height: 100.0%;"><b>Masfoot National Bank Of Umm Al Quwain 1</b><br>Area: 0.784 km²<br>Unique: 0.259 km²<br>Counted-once: 0.454 km²<br>  └ from overlaps: 0.194 km²<br>Overlap: 0.525 km² (67.0%)<br>Neighbors: 5</div>`)[0];
+                popup_0a52b7395f530515a4567e5c668b7aff.setContent(html_e17d537c57784de5b73ba2a4fffe9478);
+            
+        
+
+        circle_marker_254e4ec254ff1fd7cffa8198d2be8149.bindPopup(popup_0a52b7395f530515a4567e5c668b7aff)
+        ;
+
+        
+    
+    
+            var circle_marker_189cde3f6daccf077eaf7f6f88476f64 = L.circleMarker(
+                [24.811147, 56.105329],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#333", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_1c33f50a8958e758d9b08e3b9125bccd);
+        
+    
+        var popup_eb3187ffe85f0597207bcc2e439141c5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_157ca9b554ece28200bf3523f1768fd3 = $(`<div id="html_157ca9b554ece28200bf3523f1768fd3" style="width: 100.0%; height: 100.0%;"><b>Masfoot National Bank Of Umm Al Quwain 2</b><br>Area: 0.784 km²<br>Unique: 0.024 km²<br>Counted-once: 0.274 km²<br>  └ from overlaps: 0.250 km²<br>Overlap: 0.760 km² (97.0%)<br>Neighbors: 6</div>`)[0];
+                popup_eb3187ffe85f0597207bcc2e439141c5.setContent(html_157ca9b554ece28200bf3523f1768fd3);
+            
+        
+
+        circle_marker_189cde3f6daccf077eaf7f6f88476f64.bindPopup(popup_eb3187ffe85f0597207bcc2e439141c5)
+        ;
+
+        
+    
+    
+            var circle_marker_3722fde75ac9a8765633ada9ee26e593 = L.circleMarker(
+                [24.812595, 56.102816],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#333", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_1c33f50a8958e758d9b08e3b9125bccd);
+        
+    
+        var popup_75c3cf1696fb2155baee16046ddd8910 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6aac4148062d11e1fbdcb5c41b9d0305 = $(`<div id="html_6aac4148062d11e1fbdcb5c41b9d0305" style="width: 100.0%; height: 100.0%;"><b>Masfoot FEWA Office 2</b><br>Area: 0.784 km²<br>Unique: 0.003 km²<br>Counted-once: 0.184 km²<br>  └ from overlaps: 0.182 km²<br>Overlap: 0.782 km² (99.7%)<br>Neighbors: 9</div>`)[0];
+                popup_75c3cf1696fb2155baee16046ddd8910.setContent(html_6aac4148062d11e1fbdcb5c41b9d0305);
+            
+        
+
+        circle_marker_3722fde75ac9a8765633ada9ee26e593.bindPopup(popup_75c3cf1696fb2155baee16046ddd8910)
+        ;
+
+        
+    
+    
+            var circle_marker_6ecd821f94c56140e33bea16c50e9d3f = L.circleMarker(
+                [24.812668, 56.102869],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#333", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_1c33f50a8958e758d9b08e3b9125bccd);
+        
+    
+        var popup_a12e54f13dd2f079f05c56741b4e0e4c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0b6fc3cd64f4fd78bceed24c7339fe17 = $(`<div id="html_0b6fc3cd64f4fd78bceed24c7339fe17" style="width: 100.0%; height: 100.0%;"><b>Masfoot FEWA Office 1</b><br>Area: 0.784 km²<br>Unique: 0.003 km²<br>Counted-once: 0.184 km²<br>  └ from overlaps: 0.182 km²<br>Overlap: 0.781 km² (99.6%)<br>Neighbors: 9</div>`)[0];
+                popup_a12e54f13dd2f079f05c56741b4e0e4c.setContent(html_0b6fc3cd64f4fd78bceed24c7339fe17);
+            
+        
+
+        circle_marker_6ecd821f94c56140e33bea16c50e9d3f.bindPopup(popup_a12e54f13dd2f079f05c56741b4e0e4c)
+        ;
+
+        
+    
+    
+            var circle_marker_2552c1fe099dc70e02fd8fe648e38556 = L.circleMarker(
+                [24.813974, 56.100234],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#333", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_1c33f50a8958e758d9b08e3b9125bccd);
+        
+    
+        var popup_cabc5e017a33fb10a01bc839bbb1634b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_73ac4ba823744bfafbd0a74256a7343b = $(`<div id="html_73ac4ba823744bfafbd0a74256a7343b" style="width: 100.0%; height: 100.0%;"><b>Masfoot Emirates Post 2</b><br>Area: 0.784 km²<br>Unique: 0.004 km²<br>Counted-once: 0.172 km²<br>  └ from overlaps: 0.168 km²<br>Overlap: 0.780 km² (99.4%)<br>Neighbors: 9</div>`)[0];
+                popup_cabc5e017a33fb10a01bc839bbb1634b.setContent(html_73ac4ba823744bfafbd0a74256a7343b);
+            
+        
+
+        circle_marker_2552c1fe099dc70e02fd8fe648e38556.bindPopup(popup_cabc5e017a33fb10a01bc839bbb1634b)
+        ;
+
+        
+    
+    
+            var circle_marker_b267010698565af4980eeaa4adb2647a = L.circleMarker(
+                [24.814014, 56.100428],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#333", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_1c33f50a8958e758d9b08e3b9125bccd);
+        
+    
+        var popup_9199059c5e4f8ec36920f1c748b04255 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e1e2d8a6b58247417144009c846a59c1 = $(`<div id="html_e1e2d8a6b58247417144009c846a59c1" style="width: 100.0%; height: 100.0%;"><b>Masfoot Emirates Post 1</b><br>Area: 0.784 km²<br>Unique: 0.005 km²<br>Counted-once: 0.172 km²<br>  └ from overlaps: 0.168 km²<br>Overlap: 0.780 km² (99.4%)<br>Neighbors: 9</div>`)[0];
+                popup_9199059c5e4f8ec36920f1c748b04255.setContent(html_e1e2d8a6b58247417144009c846a59c1);
+            
+        
+
+        circle_marker_b267010698565af4980eeaa4adb2647a.bindPopup(popup_9199059c5e4f8ec36920f1c748b04255)
+        ;
+
+        
+    
+    
+            var circle_marker_4f01f7264ea912063a4ac12cc1d7d182 = L.circleMarker(
+                [24.81565, 56.096822],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#333", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_1c33f50a8958e758d9b08e3b9125bccd);
+        
+    
+        var popup_e6c5f0eedaf3794acd6eb84739fd409c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_58c8ebe0010cf0161e45a3f835bed962 = $(`<div id="html_58c8ebe0010cf0161e45a3f835bed962" style="width: 100.0%; height: 100.0%;"><b>Masfoot Commercial Area 2</b><br>Area: 0.784 km²<br>Unique: 0.003 km²<br>Counted-once: 0.184 km²<br>  └ from overlaps: 0.181 km²<br>Overlap: 0.781 km² (99.6%)<br>Neighbors: 9</div>`)[0];
+                popup_e6c5f0eedaf3794acd6eb84739fd409c.setContent(html_58c8ebe0010cf0161e45a3f835bed962);
+            
+        
+
+        circle_marker_4f01f7264ea912063a4ac12cc1d7d182.bindPopup(popup_e6c5f0eedaf3794acd6eb84739fd409c)
+        ;
+
+        
+    
+    
+            var circle_marker_82a7154ba05caf735d1049f3270a7c5c = L.circleMarker(
+                [24.815791, 56.096713],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#333", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_1c33f50a8958e758d9b08e3b9125bccd);
+        
+    
+        var popup_9442e866b66f7d374345bb81187cd4ab = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_44c15d3cc1f035abd38c6e3de499d368 = $(`<div id="html_44c15d3cc1f035abd38c6e3de499d368" style="width: 100.0%; height: 100.0%;"><b>Masfoot Commercial Area 1</b><br>Area: 0.784 km²<br>Unique: 0.001 km²<br>Counted-once: 0.184 km²<br>  └ from overlaps: 0.183 km²<br>Overlap: 0.783 km² (99.9%)<br>Neighbors: 8</div>`)[0];
+                popup_9442e866b66f7d374345bb81187cd4ab.setContent(html_44c15d3cc1f035abd38c6e3de499d368);
+            
+        
+
+        circle_marker_82a7154ba05caf735d1049f3270a7c5c.bindPopup(popup_9442e866b66f7d374345bb81187cd4ab)
+        ;
+
+        
+    
+    
+            var circle_marker_6598fa15e0cad358b1bfeb0fbe4cb9cd = L.circleMarker(
+                [24.817858, 56.095162],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#333", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_1c33f50a8958e758d9b08e3b9125bccd);
+        
+    
+        var popup_4725c789f3dda237ccd07efa391a91ad = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f3920f2f2dc0349aebfc52455363a0fc = $(`<div id="html_f3920f2f2dc0349aebfc52455363a0fc" style="width: 100.0%; height: 100.0%;"><b>Masfoot Police Station 2</b><br>Area: 0.784 km²<br>Unique: 0.000 km²<br>Counted-once: 0.216 km²<br>  └ from overlaps: 0.216 km²<br>Overlap: 0.784 km² (100.0%)<br>Neighbors: 9</div>`)[0];
+                popup_4725c789f3dda237ccd07efa391a91ad.setContent(html_f3920f2f2dc0349aebfc52455363a0fc);
+            
+        
+
+        circle_marker_6598fa15e0cad358b1bfeb0fbe4cb9cd.bindPopup(popup_4725c789f3dda237ccd07efa391a91ad)
+        ;
+
+        
+    
+    
+            var circle_marker_0c8457c936ab9e62d35a036c1d4ca3ac = L.circleMarker(
+                [24.817957, 56.095145],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#333", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_1c33f50a8958e758d9b08e3b9125bccd);
+        
+    
+        var popup_6a4c044a920bbb53f5b6a602c47c8934 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2e6641fdf618d731efe2a2728d8e2a91 = $(`<div id="html_2e6641fdf618d731efe2a2728d8e2a91" style="width: 100.0%; height: 100.0%;"><b>Masfoot Police Station 1</b><br>Area: 0.784 km²<br>Unique: 0.007 km²<br>Counted-once: 0.222 km²<br>  └ from overlaps: 0.215 km²<br>Overlap: 0.777 km² (99.0%)<br>Neighbors: 9</div>`)[0];
+                popup_6a4c044a920bbb53f5b6a602c47c8934.setContent(html_2e6641fdf618d731efe2a2728d8e2a91);
+            
+        
+
+        circle_marker_0c8457c936ab9e62d35a036c1d4ca3ac.bindPopup(popup_6a4c044a920bbb53f5b6a602c47c8934)
+        ;
+
+        
+    
+    
+            var circle_marker_fd8bfbd31fd06cc85dd68a7d77ebf8d2 = L.circleMarker(
+                [24.818582, 56.089268],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#333", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_1c33f50a8958e758d9b08e3b9125bccd);
+        
+    
+        var popup_72128bc1ba42980bb98acbc65962b97b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b0accc81a54bf976dbaffef5ee4c87a8 = $(`<div id="html_b0accc81a54bf976dbaffef5ee4c87a8" style="width: 100.0%; height: 100.0%;"><b>Masfoot Warqa Public Park 2</b><br>Area: 0.784 km²<br>Unique: 0.068 km²<br>Counted-once: 0.337 km²<br>  └ from overlaps: 0.269 km²<br>Overlap: 0.716 km² (91.3%)<br>Neighbors: 7</div>`)[0];
+                popup_72128bc1ba42980bb98acbc65962b97b.setContent(html_b0accc81a54bf976dbaffef5ee4c87a8);
+            
+        
+
+        circle_marker_fd8bfbd31fd06cc85dd68a7d77ebf8d2.bindPopup(popup_72128bc1ba42980bb98acbc65962b97b)
+        ;
+
+        
+    
+    
+            var circle_marker_2f157a43e8c985ddc3d803bc78554f3e = L.circleMarker(
+                [24.819186, 56.071303],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#333", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_1c33f50a8958e758d9b08e3b9125bccd);
+        
+    
+        var popup_75b67770325771485dd6e3808c2db095 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1badf940d16a1237a9711e0f16727365 = $(`<div id="html_1badf940d16a1237a9711e0f16727365" style="width: 100.0%; height: 100.0%;"><b>Masfoot Residential Building Terminus</b><br>Area: 0.784 km²<br>Unique: 0.450 km²<br>Counted-once: 0.564 km²<br>  └ from overlaps: 0.114 km²<br>Overlap: 0.334 km² (42.5%)<br>Neighbors: 2</div>`)[0];
+                popup_75b67770325771485dd6e3808c2db095.setContent(html_1badf940d16a1237a9711e0f16727365);
+            
+        
+
+        circle_marker_2f157a43e8c985ddc3d803bc78554f3e.bindPopup(popup_75b67770325771485dd6e3808c2db095)
+        ;
+
+        
+    
+    
+            var circle_marker_0ab648e70569758fffbecbf239534b76 = L.circleMarker(
+                [24.819657, 56.087654],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#333", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_1c33f50a8958e758d9b08e3b9125bccd);
+        
+    
+        var popup_9cabc5c6cf9bfcc57f1fe912dc3583bb = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0c0e8008c4a333b9ea8f4da8d7366415 = $(`<div id="html_0c0e8008c4a333b9ea8f4da8d7366415" style="width: 100.0%; height: 100.0%;"><b>Masfoot Warqa Public Park 1</b><br>Area: 0.784 km²<br>Unique: 0.053 km²<br>Counted-once: 0.337 km²<br>  └ from overlaps: 0.284 km²<br>Overlap: 0.731 km² (93.2%)<br>Neighbors: 5</div>`)[0];
+                popup_9cabc5c6cf9bfcc57f1fe912dc3583bb.setContent(html_0c0e8008c4a333b9ea8f4da8d7366415);
+            
+        
+
+        circle_marker_0ab648e70569758fffbecbf239534b76.bindPopup(popup_9cabc5c6cf9bfcc57f1fe912dc3583bb)
+        ;
+
+        
+    
+    
+            var circle_marker_d6f1203d4e179c1a4cbc98f80fc29229 = L.circleMarker(
+                [24.820384, 56.082634],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#333", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_1c33f50a8958e758d9b08e3b9125bccd);
+        
+    
+        var popup_b9db9bc043a4551beec535aceac4caa1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_116bf3aa29b3fc93f14f986c036a65b5 = $(`<div id="html_116bf3aa29b3fc93f14f986c036a65b5" style="width: 100.0%; height: 100.0%;"><b>Masfoot Al Yaqoot Kindergarten 2</b><br>Area: 0.784 km²<br>Unique: 0.007 km²<br>Counted-once: 0.319 km²<br>  └ from overlaps: 0.312 km²<br>Overlap: 0.778 km² (99.2%)<br>Neighbors: 5</div>`)[0];
+                popup_b9db9bc043a4551beec535aceac4caa1.setContent(html_116bf3aa29b3fc93f14f986c036a65b5);
+            
+        
+
+        circle_marker_d6f1203d4e179c1a4cbc98f80fc29229.bindPopup(popup_b9db9bc043a4551beec535aceac4caa1)
+        ;
+
+        
+    
+    
+            var circle_marker_ae66f299df6e70e817b4fec357a88fdf = L.circleMarker(
+                [24.820524, 56.082329],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#333", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_1c33f50a8958e758d9b08e3b9125bccd);
+        
+    
+        var popup_d641a69f097864c81d762532bf72c41d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_decb6849f1fb96a6ccef88701c7adaa1 = $(`<div id="html_decb6849f1fb96a6ccef88701c7adaa1" style="width: 100.0%; height: 100.0%;"><b>Masfoot Al Yaqoot Kindergarten 1</b><br>Area: 0.784 km²<br>Unique: 0.014 km²<br>Counted-once: 0.323 km²<br>  └ from overlaps: 0.309 km²<br>Overlap: 0.770 km² (98.2%)<br>Neighbors: 5</div>`)[0];
+                popup_d641a69f097864c81d762532bf72c41d.setContent(html_decb6849f1fb96a6ccef88701c7adaa1);
+            
+        
+
+        circle_marker_ae66f299df6e70e817b4fec357a88fdf.bindPopup(popup_d641a69f097864c81d762532bf72c41d)
+        ;
+
+        
+    
+    
+            var circle_marker_768ff70415bb407c096815fa1aebc79f = L.circleMarker(
+                [24.822034, 56.074824],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#333", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_1c33f50a8958e758d9b08e3b9125bccd);
+        
+    
+        var popup_cee2d1c072bb0955aee6ac985a93d2cf = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e4ca889607543491b4904721cd94193c = $(`<div id="html_e4ca889607543491b4904721cd94193c" style="width: 100.0%; height: 100.0%;"><b>Masfoot Sheikh Khalifa Hospital 2</b><br>Area: 0.784 km²<br>Unique: 0.006 km²<br>Counted-once: 0.321 km²<br>  └ from overlaps: 0.315 km²<br>Overlap: 0.778 km² (99.2%)<br>Neighbors: 4</div>`)[0];
+                popup_cee2d1c072bb0955aee6ac985a93d2cf.setContent(html_e4ca889607543491b4904721cd94193c);
+            
+        
+
+        circle_marker_768ff70415bb407c096815fa1aebc79f.bindPopup(popup_cee2d1c072bb0955aee6ac985a93d2cf)
+        ;
+
+        
+    
+    
+            var circle_marker_3ee95dceeb3b3e315433a83dd44642bd = L.circleMarker(
+                [24.822224, 56.074659],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#333", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_1c33f50a8958e758d9b08e3b9125bccd);
+        
+    
+        var popup_9a13b93d14b6168b74e13af82946e9f3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_89b78e5faf3c2cef448d460adb7e0376 = $(`<div id="html_89b78e5faf3c2cef448d460adb7e0376" style="width: 100.0%; height: 100.0%;"><b>Masfoot Sheikh Khalifa Hospital 1</b><br>Area: 0.784 km²<br>Unique: 0.021 km²<br>Counted-once: 0.330 km²<br>  └ from overlaps: 0.309 km²<br>Overlap: 0.763 km² (97.3%)<br>Neighbors: 4</div>`)[0];
+                popup_9a13b93d14b6168b74e13af82946e9f3.setContent(html_89b78e5faf3c2cef448d460adb7e0376);
+            
+        
+
+        circle_marker_3ee95dceeb3b3e315433a83dd44642bd.bindPopup(popup_9a13b93d14b6168b74e13af82946e9f3)
+        ;
+
+        
+    
+    
+            marker_cluster_1c33f50a8958e758d9b08e3b9125bccd.addTo(feature_group_57957f175d43e814761f1742e6d59baa);
+        
+    
+
+        function geo_json_237f2df5638c21458babb950dbd195e6_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_237f2df5638c21458babb950dbd195e6 = L.geoJson(null, {
+                onEachFeature: geo_json_237f2df5638c21458babb950dbd195e6_onEachFeature,
+            
+            ...{
+}
+        });
+
+        function geo_json_237f2df5638c21458babb950dbd195e6_add (data) {
+            geo_json_237f2df5638c21458babb950dbd195e6
+                .addData(data);
+        }
+            geo_json_237f2df5638c21458babb950dbd195e6_add({"features": [{"geometry": {"coordinates": [56.107695, 24.810173], "type": "Point"}, "id": "0", "properties": {"name": "Masfoot National Bank Of Umm Al Quwain 1"}, "type": "Feature"}, {"geometry": {"coordinates": [56.105329, 24.811147], "type": "Point"}, "id": "1", "properties": {"name": "Masfoot National Bank Of Umm Al Quwain 2"}, "type": "Feature"}, {"geometry": {"coordinates": [56.102816, 24.812595], "type": "Point"}, "id": "2", "properties": {"name": "Masfoot FEWA Office 2"}, "type": "Feature"}, {"geometry": {"coordinates": [56.102869, 24.812668], "type": "Point"}, "id": "3", "properties": {"name": "Masfoot FEWA Office 1"}, "type": "Feature"}, {"geometry": {"coordinates": [56.100234, 24.813974], "type": "Point"}, "id": "4", "properties": {"name": "Masfoot Emirates Post 2"}, "type": "Feature"}, {"geometry": {"coordinates": [56.100428, 24.814014], "type": "Point"}, "id": "5", "properties": {"name": "Masfoot Emirates Post 1"}, "type": "Feature"}, {"geometry": {"coordinates": [56.096822, 24.81565], "type": "Point"}, "id": "6", "properties": {"name": "Masfoot Commercial Area 2"}, "type": "Feature"}, {"geometry": {"coordinates": [56.096713, 24.815791], "type": "Point"}, "id": "7", "properties": {"name": "Masfoot Commercial Area 1"}, "type": "Feature"}, {"geometry": {"coordinates": [56.095162, 24.817858], "type": "Point"}, "id": "8", "properties": {"name": "Masfoot Police Station 2"}, "type": "Feature"}, {"geometry": {"coordinates": [56.095145, 24.817957], "type": "Point"}, "id": "9", "properties": {"name": "Masfoot Police Station 1"}, "type": "Feature"}, {"geometry": {"coordinates": [56.089268, 24.818582], "type": "Point"}, "id": "10", "properties": {"name": "Masfoot Warqa Public Park 2"}, "type": "Feature"}, {"geometry": {"coordinates": [56.071303, 24.819186], "type": "Point"}, "id": "11", "properties": {"name": "Masfoot Residential Building Terminus"}, "type": "Feature"}, {"geometry": {"coordinates": [56.087654, 24.819657], "type": "Point"}, "id": "12", "properties": {"name": "Masfoot Warqa Public Park 1"}, "type": "Feature"}, {"geometry": {"coordinates": [56.082634, 24.820384], "type": "Point"}, "id": "13", "properties": {"name": "Masfoot Al Yaqoot Kindergarten 2"}, "type": "Feature"}, {"geometry": {"coordinates": [56.082329, 24.820524], "type": "Point"}, "id": "14", "properties": {"name": "Masfoot Al Yaqoot Kindergarten 1"}, "type": "Feature"}, {"geometry": {"coordinates": [56.074824, 24.822034], "type": "Point"}, "id": "15", "properties": {"name": "Masfoot Sheikh Khalifa Hospital 2"}, "type": "Feature"}, {"geometry": {"coordinates": [56.074659, 24.822224], "type": "Point"}, "id": "16", "properties": {"name": "Masfoot Sheikh Khalifa Hospital 1"}, "type": "Feature"}], "type": "FeatureCollection"});
+        geo_json_237f2df5638c21458babb950dbd195e6.setStyle(function(feature) {return feature.properties.style;});
+
+        
+    
+            var geo_json_237f2df5638c21458babb950dbd195e6searchControl = new L.Control.Search({
+                layer: geo_json_237f2df5638c21458babb950dbd195e6,
+                
+                propertyName: 'name',
+                
+                collapsed: false,
+                textPlaceholder: 'Search stop name',
+                position:'topleft',
+            
+                initial: false,
+                
+                hideMarkerOnCollapse: true
+            
+                });
+                geo_json_237f2df5638c21458babb950dbd195e6searchControl.on('search:locationfound', function(e) {
+                    geo_json_237f2df5638c21458babb950dbd195e6.setStyle(function(feature){
+                        return feature.properties.style
+                    })
+                    
+                    if(e.layer._popup)
+                        e.layer.openPopup();
+                })
+                geo_json_237f2df5638c21458babb950dbd195e6searchControl.on('search:collapsed', function(e) {
+                        geo_json_237f2df5638c21458babb950dbd195e6.setStyle(function(feature){
+                            return feature.properties.style
+                    });
+                });
+            map_7001d98669acf77249d16261b0354b0c.addControl( geo_json_237f2df5638c21458babb950dbd195e6searchControl );
+
+        
+    
+            var layer_control_086c50e4fd4271cc4334f5345b000285_layers = {
+                base_layers : {
+                    "cartodbpositron" : tile_layer_4780637cf683af5a3f93e42350418810,
+                },
+                overlays :  {
+                    "Service footprint (union)" : feature_group_7396930b4355cbf72f72f8442d5f46a6,
+                    "Stops (colored by overlap %)" : feature_group_e0a69ad2875ac1cef1b686acec9e1c80,
+                    "Coverage circles (500 m)" : feature_group_489fec2727f427d5fd089975423b205b,
+                    "Stops (clustered)" : feature_group_57957f175d43e814761f1742e6d59baa,
+                    "Search layer (stops)" : geo_json_237f2df5638c21458babb950dbd195e6,
+                },
+            };
+            let layer_control_086c50e4fd4271cc4334f5345b000285 = L.control.layers(
+                layer_control_086c50e4fd4271cc4334f5345b000285_layers.base_layers,
+                layer_control_086c50e4fd4271cc4334f5345b000285_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_7001d98669acf77249d16261b0354b0c);
+
+        
+</script>
+</html>
